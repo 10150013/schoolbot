@@ -195,7 +195,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
         <h2 style="margin-top:.8rem">Delivery &amp; pickup</h2>
         <a class="phone" href="tel:+12672752568">(267) 275-2568</a>
         <p>Call or message us on WhatsApp, or find us on the delivery apps.</p>
-        <p style="margin-top:1rem"><strong>Visit us</strong><br>6620 Castor Ave, Philadelphia, PA 19149<br>Opens at 12 PM · <a href="https://www.google.com/maps/search/?api=1&amp;query=6620+Castor+Ave+Philadelphia+PA+19149" target="_blank" rel="noopener">Get directions</a></p>
+        <p style="margin-top:1rem"><strong>Visit us</strong><br>6620 Castor Ave, Philadelphia, PA 19149<br>Online ordering 12:00 PM – 11:25 PM · <a href="https://www.google.com/maps/search/?api=1&amp;query=6620+Castor+Ave+Philadelphia+PA+19149" target="_blank" rel="noopener">Get directions</a></p>
         <div class="chips">
           <a class="chip solid" href="https://wa.me/12672752568" target="_blank" rel="noopener">WhatsApp</a>
           <a class="chip" href="https://www.ubereats.com/search?q=Prime%20Burger%20Acai" target="_blank" rel="noopener">Uber Eats</a>
@@ -222,6 +222,11 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
   {id:"acai",name:"Açaí",note:"12 oz / 16 oz prices. 24 oz also available.",items:[
     ["Pure Açaí","Açaí only, the classic.","11.99 / 13.99","acai-bowl"],
     ["Açaí Tradicional","Powdered milk, banana, condensed milk.","12.99 / 14.99","acai-granola"],
+    ["Açaí Tropical","Banana, pineapple, strawberry, apple, honey.","12.99","acai-bowl"],
+    ["Açaí America","Granola mix, nuts, strawberry, banana, Nutella.","13.49"],
+    ["Açaí Dubai","Pistachio cream, Nutella, strawberry.","13.99","fresa-dubai"],
+    ["Açaí Mix","Nutella, strawberry, banana, mango, pineapple.","13.99"],
+    ["Açaí Mania","Cream pistachio, Nutella, strawberry, banana.","13.99"],
     ["Açaí Paçoca","Peanut paçoca, banana, condensed milk.","12.49 / 15.49"],
     ["Açaí Nutella","Nutella, strawberry, condensed milk.","13.49 / 15.49","acai-nutella"],
     ["Açaí Oreo","Powdered milk, Oreo, ice cream.","13.49 / 15.49"],
@@ -237,7 +242,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
     ["Strawberry Shake","Strawberry cream with chocolate and whipped cream.","9.49","shake-strawberry"],
     ["Sundae Ferreiro","Chocolate ice cream, whipped cream, hazelnuts, Ferrero Rocher.","8.99","sundae-ferreiro"],
     ["Chocolate Sundae","Cream and chocolate sauce, topped with shavings.","8.99","sundae-choc"],
-    ["Fresa Dubai","Strawberry, Nutella and pistachio cream.","11.50","fresa-dubai"],
+    ["Fresa Dubai","Strawberry, Nutella and pistachio cream.","13.99","fresa-dubai"],
     ["FruTella · Fresa Crema","16 oz fruit cups with Nutella or cream.","11.50"],
     ["Churros","Doce de leche or Nutella. 4 for $10, 8 for $19.","10.00"],
     ["Banana Croc","Frozen banana, peanut or sprinkles.","3.00","banana"]
@@ -259,6 +264,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
     ["X-Tudo","Beef, ham, egg, bacon, mozzarella, sausage, corn.","14.49","burger"],
     ["X-Mega","Two beef, ham, two egg, two mozzarella, bacon.","17.49"],
     ["X-Fominha","Two beef, two ham, two egg, sausage, banana.","18.99"],
+    ["Prime Burger Combo","Prime burger with fries and a Coke.","18.49"],
     ["Monster Prime","The big one, built to share.","20.49"]
   ]},
   {id:"dogs",name:"Hot Dogs",note:"Topped Brazilian style with corn and potato sticks.",items:[
@@ -269,22 +275,25 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
     ["Tudo Dog","Salsicha, mozzarella, bacon, egg, corn.","15.00"],
     ["Fominha Dog","Loaded with salsicha, bacon, calabresa, egg.","18.50"]
   ]},
-  {id:"pizza",name:"Pizza",note:"Prices by size (P / M / G). Plain starts at $10.99.",items:[
+  {id:"pizza",name:"Pizza",note:"Prices shown are the smallest size; medium and large cost more.",items:[
     ["Plain","Mozzarella.","from 10.99"],
     ["Pepperoni","Mozzarella and pepperoni.","from 11.99","pizza"],
+    ["Calabresa & Bacon","Calabresa sausage and bacon.","from 11.00"],
     ["Calabresa Tradicional","Calabresa sausage and onion.","ask"],
     ["Frango Catupiry","Chicken and catupiry cream cheese.","ask"],
     ["Portuguesa","Ham, egg, onion, olives, mozzarella.","ask","storefront"],
     ["A Moda Prime","Chicken, cream cheese, corn.","ask"],
-    ["Prime Supremo","The house special with all the toppings.","ask"],
+    ["Prime Supremo","The house special with all the toppings.","from 17.00"],
+    ["La Bella Prime","Ham, bacon, catupiry and mozzarella.","from 15.00"],
     ["Prime Lovers","Pepperoni, sausage, bell pepper, calabresa.","ask"]
   ]},
   {id:"combos",name:"Barcas & Combos",note:"Boats built to share.",items:[
     ["Barca Prime","2 bacon cheeseburgers, salchipapa, 2 Cokes.","42.00"],
-    ["Barca de Noé","2 bacon cheeseburgers, calabresa, batata, asinha.","45.00"],
+    ["Barca de Noé","2 bacon cheeseburgers, calabresa, batata, asinha, 2 Cokes.","45.00","barca-mistao"],
     ["Barca Mistão","10 wings, calabresa, salchipapa, 2 Cokes.","35.00","barca-mistao"],
+    ["X-Tudo, Coke & Fries","X-Tudo burger with fries and a Coke.","19.99"],
     ["Fominha do Insta","2 X-Fominha, fries and 2 Cokes.","38.00"],
-    ["2 X-Tudo Combo","Two X-Tudo and two Cokes.","31.00"]
+    ["2 X-Tudo Combo","Two X-Tudo and two Cokes.","32.00"]
   ]},
   {id:"snacks",name:"Snacks & Sides",note:"",items:[
     ["Wings","10 pieces.","12.99","wings"],
