@@ -140,6 +140,7 @@ h2.big{font:900 clamp(38px,7vw,78px)/.95 var(--display);text-transform:uppercase
 .chip.solid{background:var(--red);border-color:var(--red);color:#fff}
 .pic{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .pic img{width:100%;max-height:420px;object-fit:cover}
+.hours{list-style:none;margin:0;padding:0}.hours li{display:flex;justify-content:space-between;gap:16px;padding-block:5px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;color:var(--ash);font-size:15px}.hours li.today{color:var(--bone);font-weight:700}
 footer{margin-bottom:96px;border-top:1px solid var(--line);padding-block:28px;color:var(--ash);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
 /* cart */
@@ -193,7 +194,7 @@ footer{margin-bottom:96px;border-top:1px solid var(--line);padding-block:28px;co
 
   <div class="cap">
     <h1>Burgers. Açaí.<br><em>Sweet stuff.</em></h1>
-    <p>Brazilian street food on Castor Ave. Order for delivery or pickup, 12:00 PM to 11:25 PM.</p>
+    <p>Brazilian street food on Castor Ave. Order for delivery or pickup, noon to 11:30 PM, every day.</p>
     <a class="cta" href="#menu">Order now</a>
   </div>
 </section>
@@ -228,7 +229,7 @@ footer{margin-bottom:96px;border-top:1px solid var(--line);padding-block:28px;co
     <div class="vbox"><b>Call or WhatsApp</b><a class="big" href="tel:+12672752568">(267) 275-2568</a><span>Delivery and pickup.</span>
       <div class="chips"><a class="chip solid" href="https://wa.me/12672752568" target="_blank" rel="noopener">WhatsApp</a><a class="chip" href="https://www.ubereats.com/search?q=Prime%20Burger%20Acai" target="_blank" rel="noopener">Uber Eats</a><a class="chip" href="https://www.doordash.com/search/store/Prime%20Burger%20Acai/" target="_blank" rel="noopener">DoorDash</a><a class="chip" href="https://www.grubhub.com/search?queryText=Prime%20Burger%20Acai" target="_blank" rel="noopener">Grubhub</a></div></div>
     <div class="vbox"><b>Find us</b><span>6620 Castor Ave<br>Philadelphia, PA 19149</span><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=6620+Castor+Ave+Philadelphia+PA+19149" target="_blank" rel="noopener">Get directions</a></div></div>
-    <div class="vbox"><b>Hours</b><span>Online ordering<br>12:00 PM – 11:25 PM</span></div>
+    <div class="vbox"><b>Hours</b><ul class="hours"><li><span>Monday</span><span>Noon–11:30 PM</span></li><li><span>Tuesday</span><span>Noon–11:30 PM</span></li><li><span>Wednesday</span><span>Noon–11:30 PM</span></li><li><span>Thursday</span><span>Noon–11:30 PM</span></li><li><span>Friday</span><span>Noon–11:30 PM</span></li><li><span>Saturday</span><span>Noon–11:30 PM</span></li><li><span>Sunday</span><span>Noon–11:30 PM</span></li></ul></div>
   </div>
   <div class="pic"><img loading="lazy" src="img/storefront.jpg" alt="Pizza held up in front of the Prime Burger &amp; Açaí storefront"></div>
 </section>
@@ -417,6 +418,7 @@ footer{margin-bottom:96px;border-top:1px solid var(--line);padding-block:28px;co
   }
   pk.addEventListener('click',function(e){var b=e.target.closest('button');if(b)pickIt(+b.dataset.i)});
   pickIt(0);
+  var td=(new Date().getDay()+6)%7,hl=document.querySelectorAll('.hours li');if(hl[td])hl[td].className='today';
   $('yr').textContent=new Date().getFullYear();
   render();
 })();
