@@ -169,6 +169,21 @@ footer{margin-bottom:96px;border-top:1px solid var(--line);padding-block:28px;co
 .go{display:block;text-align:center;font-weight:700;background:var(--red);color:var(--on);text-decoration:none;padding:15px;border-radius:999px;font-size:17px}
 .go.wa{background:#1fa855;color:#fff}
 .cp{font:700 16px var(--body);color:var(--bone);background:none;border:1px solid var(--line);border-radius:999px;padding:12px;cursor:pointer}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;background:var(--coal)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{text-align:center;padding:12px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--ash)}
+.seg input:checked+label{background:var(--honey);color:var(--coal)}
+.seg input:focus-visible+label{outline:2px solid var(--bone);outline-offset:2px}
+#co{display:flex;flex-direction:column;gap:8px}
+.fl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash);font-weight:700;margin-top:6px}
+.fi{font:inherit;width:100%;min-width:0;background:var(--coal);color:var(--bone);border:1px solid var(--line);border-radius:10px;padding:12px}
+.err{margin:0;color:#ff9a9a;font-size:14px;font-weight:700}
+#done{display:flex;flex-direction:column;gap:12px}
+#done h4{font:900 28px var(--display);text-transform:uppercase;margin:0}
+#done pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--coal);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:14px}
+#done[hidden],#co[hidden],.err[hidden],#addrBox[hidden]{display:none}
+.drawer .go{border:0;cursor:pointer;font-family:inherit}
 </style>
 </head>
 <body>
@@ -245,11 +260,31 @@ footer{margin-bottom:96px;border-top:1px solid var(--line);padding-block:28px;co
   <div class="drawer" role="dialog" aria-label="Your order">
     <header><h3>Your order</h3><button type="button" class="x" id="closeCart">Close</button></header>
     <ul id="cartList"></ul>
-    <div class="tot"><span>Subtotal</span><b id="cartTotal">$0.00</b></div>
-    <p class="fine">Tax and delivery fees are added when your order is confirmed. Send this list on WhatsApp or read it to us by phone.</p>
-    <a class="go wa" id="wa" href="https://wa.me/12672752568" target="_blank" rel="noopener">Send on WhatsApp</a>
-    <a class="go" href="tel:+12672752568">Call (267) 275-2568</a>
-    <button type="button" class="cp" id="copyOrder">Copy my order</button>
+    <form id="co" novalidate>
+      <div class="seg" role="radiogroup" aria-label="Pickup or delivery">
+        <input type="radio" name="ot" id="otP" value="Pickup" checked><label for="otP">Pickup</label>
+        <input type="radio" name="ot" id="otD" value="Delivery"><label for="otD">Delivery</label>
+      </div>
+      <p class="fine" id="otNote">Pick up at 6620 Castor Ave, Philadelphia. We text you when it is ready.</p>
+      <label class="fl" for="fName">Name</label><input class="fi" id="fName" autocomplete="name" required>
+      <label class="fl" for="fPhone">Phone</label><input class="fi" id="fPhone" type="tel" autocomplete="tel" inputmode="tel" required>
+      <div id="addrBox" hidden><label class="fl" for="fAddr">Delivery address</label><input class="fi" id="fAddr" autocomplete="street-address" placeholder="Street, apt, city, ZIP"></div>
+      <label class="fl" for="fNote">Notes (optional)</label><textarea class="fi" id="fNote" rows="2" placeholder="Spice, no onions, ring the bell"></textarea>
+      <div class="tot"><span>Subtotal</span><b id="cartTotal">$0.00</b></div>
+      <p class="fine">Tax and any delivery fee are confirmed by the restaurant. Pay at pickup or when it arrives.</p>
+      <p class="err" id="fErr" role="alert" hidden></p>
+      <button type="submit" class="go" id="place">Place order</button>
+    </form>
+    <div id="done" hidden>
+      <h4>Last step: send it to us</h4>
+      <p class="fine">Your order is not placed until you send it. Tap below to open WhatsApp with everything filled in, then press send. If you prefer, copy it or call us.</p>
+      <pre id="sum"></pre>
+      <a class="go wa" id="wa" href="https://wa.me/12672752568" target="_blank" rel="noopener">Send order on WhatsApp</a>
+      <a class="go" href="tel:+12672752568">Call (267) 275-2568</a>
+      <button type="button" class="cp" id="copyOrder">Copy order</button>
+      <button type="button" class="cp" id="editOrder">Edit order</button>
+      <button type="button" class="cp" id="newOrder">Start a new order</button>
+    </div>
   </div>
 </div>
 
@@ -361,20 +396,37 @@ footer{margin-bottom:96px;border-top:1px solid var(--line);padding-block:28px;co
     var keys=Object.keys(cart);
     $('cartList').innerHTML=keys.length?keys.map(function(k,i){return '<li><b>'+esc(k)+'</b><span class="lp">'+money(cart[k].p*cart[k].q)+'</span><div class="qty"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Remove one '+esc(k)+'">−</button><span>'+cart[k].q+'</span><button type="button" data-i="'+i+'" data-d="1" aria-label="Add one '+esc(k)+'">+</button></div></li>'}).join(''):'<li class="empty">Your order is empty.</li>';
     var lines=keys.map(function(k){return cart[k].q+' x '+k+' - '+money(cart[k].p*cart[k].q)}).join('\n');
-    $('wa').href='https://wa.me/12672752568?text='+encodeURIComponent('Hi Prime Burger & Açaí, I would like to order:\n'+lines+'\nSubtotal: '+money(T.t));
-    $('copyOrder').dataset.text='Order for Prime Burger & Açaí\n'+lines+'\nSubtotal: '+money(T.t);
+    cartText=lines;cartSub=T.t;$('co').hidden=!T.q||!$('done').hidden;
     if(!T.q)$('sheet').hidden=true;
   }
   $('cartList').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
     var k=Object.keys(cart)[+b.dataset.i];cart[k].q+=+b.dataset.d;if(cart[k].q<=0)delete cart[k];render();
   });
-  $('openCart').onclick=function(){$('sheet').hidden=false};
-  $('closeCart').onclick=$('scrim').onclick=function(){$('sheet').hidden=true};
+  /* ---- checkout ---- */
+  var cartText='',cartSub=0;
+  var ot=function(){return document.querySelector('input[name="ot"]:checked').value};
+  function syncType(){var d=ot()==='Delivery';$('addrBox').hidden=!d;$('otNote').textContent=d?'We deliver nearby. The restaurant confirms the delivery fee and time.':'Pick up at 6620 Castor Ave, Philadelphia. We text you when it is ready.'}
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="ot"]'),function(r){r.addEventListener('change',syncType)});
+  try{var sv=JSON.parse(localStorage.getItem('prime-me')||'{}');$('fName').value=sv.n||'';$('fPhone').value=sv.p||'';$('fAddr').value=sv.a||''}catch(e){}
+  $('co').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=$('fName').value.trim(),p=$('fPhone').value.trim(),a=$('fAddr').value.trim(),del=ot()==='Delivery',er=$('fErr');
+    var msg=!n?'Add your name.':(p.replace(/\D/g,'').length<10?'Add a phone number with area code.':(del&&!a?'Add your delivery address.':''));
+    er.hidden=!msg;er.textContent=msg;if(msg)return;
+    try{localStorage.setItem('prime-me',JSON.stringify({n:n,p:p,a:a}))}catch(x){}
+    var t='New order - Prime Burger & Açaí\n'+ot()+(del?' to: '+a:' at 6620 Castor Ave')+'\nName: '+n+'\nPhone: '+p+'\n\n'+cartText+'\nSubtotal: '+money(cartSub)+(del?' (plus delivery fee)':'')+($('fNote').value.trim()?'\nNotes: '+$('fNote').value.trim():'');
+    $('sum').textContent=t;$('wa').href='https://wa.me/12672752568?text='+encodeURIComponent(t);$('copyOrder').dataset.text=t;
+    $('co').hidden=true;$('cartList').hidden=true;$('done').hidden=false;
+  });
+  $('editOrder').onclick=function(){$('done').hidden=true;$('co').hidden=false;$('cartList').hidden=false};
+  $('newOrder').onclick=function(){cart={};render();$('done').hidden=true;$('co').hidden=false;$('cartList').hidden=false;$('sheet').hidden=true};
   $('copyOrder').onclick=function(){
-    var b=this,t=b.dataset.text||'',d=function(m){b.textContent=m;setTimeout(function(){b.textContent='Copy my order'},1600)};
+    var b=this,t=b.dataset.text||'',d=function(m){b.textContent=m;setTimeout(function(){b.textContent='Copy order'},1600)};
     try{navigator.clipboard.writeText(t).then(function(){d('Copied')},function(){d('Copy failed')})}catch(e){d('Copy failed')}
   };
+  $('openCart').onclick=function(){$('sheet').hidden=false;if(!$('done').hidden){}};
+  $('closeCart').onclick=$('scrim').onclick=function(){$('sheet').hidden=true};
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-add]');if(!b)return;
     var d=JSON.parse(b.dataset.add);add(d[0],d[1],d[2]);
